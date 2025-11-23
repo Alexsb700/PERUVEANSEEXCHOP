@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PERUVIAN SEEX - Inicio</title>
+  <!-- Fondo negro inicial para evitar flash blanco -->
+  <style>
+    body { background: #0d0d0d; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  </style>
+  <!-- Asegúrate que el archivo se llame exactamente Style.css -->
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+  <div id="contenido">
+    <h1 style="color:white; text-align:center; margin-top:50px;">Bienvenido a PERUVIAN SEEX</h1>
+    <p style="color:white; text-align:center;">Cargando...</p>
+  </div>
+
+  <!-- Redirección según sesión -->
+  <script>
+    // Intentamos leer la sesión
+    const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+
+    // Esperamos 1 segundo para mostrar el mensaje de carga
+    setTimeout(() => {
+      if(auth && auth.user){
+        window.location.href = 'productos.html';
+      } else {
+        window.location.href = 'login.html';
+      }
+    }, 1000);
+  </script>
+
+  <!-- Asegúrate que el archivo se llame exactamente Scrip.js -->
+  <script src="Scrip.js"></script>
+
+</body>
+</html>
